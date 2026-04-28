@@ -1,0 +1,25 @@
+[
+  {
+    "id": 1,
+    "title": "Bài viết đầu tiên",
+    "content": "Chào mừng đến với blog fullstack! Đây là bài viết mở đầu giới thiệu về hệ thống.",
+    "author": "Admin",
+    "createdAt": "2026-04-28T00:00:00.000Z",
+    "comments": [
+      {
+        "id": 101,
+        "author": "Người dùng A",
+        "content": "Bài viết hay lắm!",
+        "createdAt": "2026-04-28T01:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Hướng dẫn NextJS + Express",
+    "content": "Bài viết này hướng dẫn cách kết nối frontend NextJS với backend Express, xử lý CORS và deploy production.",
+    "author": "Admin",
+    "createdAt": "2026-04-28T01:00:00.000Z",
+    "comments": []
+  }
+]
