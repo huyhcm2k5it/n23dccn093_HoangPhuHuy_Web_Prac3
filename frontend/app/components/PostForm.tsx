@@ -15,26 +15,19 @@ export default function PostForm() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['posts'] });
       setForm({ title: '', content: '', author: '' });
-      toast.success('Đăng bài thành công! 🎉');
     },
-    onError: (err: any) => {
-      toast.error(err.response?.data?.error || 'Đăng bài thất bại!');
-    },
+    onError: () => {},
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Dùng toast.promise để hiển thị loading → success/error tự động
+    // toast.promise: tự hiện loading → success/error khi promise resolve/reject
     toast.promise(
-      api.post('/api/posts', form).then((r) => {
-        queryClient.invalidateQueries({ queryKey: ['posts'] });
-        setForm({ title: '', content: '', author: '' });
-        return r.data;
-      }),
+      createMutation.mutateAsync(form),
       {
         loading: 'Đang lưu bài viết...',
         success: 'Đăng bài thành công! 🎉',
-        error: (err) => err.response?.data?.error || 'Đăng bài thất bại!',
+        error: (err: any) => err?.response?.data?.error || 'Đăng bài thất bại!',
       }
     );
   };
@@ -52,15 +45,16 @@ export default function PostForm() {
   };
 
   return (
-    <div
-      className="glass-card"
-      style={{ padding: '28px', marginBottom: '32px' }}
-    >
+    <div className="glass-card" style={{ padding: '28px', marginBottom: '32px' }}>
       <h2
         style={{
-          fontSize: '1.125rem', fontWeight: 700, marginBottom: '20px',
+          fontSize: '1.125rem',
+          fontWeight: 700,
+          marginBottom: '20px',
           background: 'linear-gradient(135deg, #22d3ee, #a78bfa)',
-          WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
         }}
       >
         ✏️ Đăng bài viết mới

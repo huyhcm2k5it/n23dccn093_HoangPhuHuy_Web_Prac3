@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="vi">
       <body>
@@ -30,8 +30,12 @@ export default function RootLayout({
                 borderRadius: '12px',
                 fontSize: '14px',
               },
-              success: { iconTheme: { primary: '#22d3ee', secondary: '#0f172a' } },
-              error: { iconTheme: { primary: '#f87171', secondary: '#0f172a' } },
+              success: {
+                iconTheme: { primary: '#22d3ee', secondary: '#0f172a' },
+              },
+              error: {
+                iconTheme: { primary: '#f87171', secondary: '#0f172a' },
+              },
             }}
           />
         </QueryProvider>

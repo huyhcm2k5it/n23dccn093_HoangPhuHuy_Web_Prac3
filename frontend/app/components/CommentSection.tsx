@@ -22,20 +22,20 @@ export default function CommentSection({ postId }: Props) {
     queryFn: () => api.get(`/api/posts/${postId}/comments`).then((r) => r.data),
   });
 
-  // ─── Mutation: Thêm comment ────────────────────────────────
+  // ─── Thêm comment ─────────────────────────────────────────
   const addMutation = useMutation({
     mutationFn: (data: CommentFormData) =>
       api.post(`/api/posts/${postId}/comments`, data).then((r) => r.data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey });
-      queryClient.invalidateQueries({ queryKey: ['posts'] }); // cập nhật count
+      queryClient.invalidateQueries({ queryKey: ['posts'] });
       setForm({ author: '', content: '' });
       toast.success('Đã thêm bình luận! 💬');
     },
     onError: (err: any) => toast.error(err.response?.data?.error || 'Thêm bình luận thất bại!'),
   });
 
-  // ─── Mutation: Xoá comment ────────────────────────────────
+  // ─── Xoá comment ──────────────────────────────────────────
   const deleteMutation = useMutation({
     mutationFn: (commentId: number) =>
       api.delete(`/api/comments/${commentId}`).then((r) => r.data),
@@ -65,35 +65,42 @@ export default function CommentSection({ postId }: Props) {
   };
 
   return (
-    <section style={{ marginTop: '32px' }}>
+    <section>
       <h2
         style={{
-          fontSize: '1rem', fontWeight: 700, marginBottom: '16px',
+          fontSize: '1rem',
+          fontWeight: 700,
+          marginBottom: '16px',
           color: 'var(--text-secondary)',
-          borderBottom: '1px solid var(--border)', paddingBottom: '12px',
+          borderBottom: '1px solid var(--border)',
+          paddingBottom: '12px',
         }}
       >
         💬 Bình luận {comments && `(${comments.length})`}
       </h2>
 
-      {/* ── Add Comment Form ── */}
+      {/* ── Form thêm comment ── */}
       <form
         onSubmit={handleSubmit}
         className="glass-card"
-        style={{ padding: '20px', marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}
+        style={{
+          padding: '20px',
+          marginBottom: '20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+        }}
       >
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <input
-            id={`comment-author-${postId}`}
-            placeholder="Tên của bạn *"
-            value={form.author}
-            onChange={(e) => setForm({ ...form, author: e.target.value })}
-            required
-            style={{ ...inputStyle, flex: 1 }}
-            onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--accent-cyan)')}
-            onBlur={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
-          />
-        </div>
+        <input
+          id={`comment-author-${postId}`}
+          placeholder="Tên của bạn *"
+          value={form.author}
+          onChange={(e) => setForm({ ...form, author: e.target.value })}
+          required
+          style={inputStyle}
+          onFocus={(e) => (e.currentTarget.style.borderColor = 'var(--accent-cyan)')}
+          onBlur={(e) => (e.currentTarget.style.borderColor = 'var(--border)')}
+        />
         <textarea
           id={`comment-content-${postId}`}
           placeholder="Nội dung bình luận *"
@@ -111,10 +118,14 @@ export default function CommentSection({ postId }: Props) {
           disabled={addMutation.isPending}
           style={{
             alignSelf: 'flex-start',
-            padding: '8px 20px', borderRadius: '8px',
+            padding: '8px 20px',
+            borderRadius: '8px',
             background: 'linear-gradient(135deg, #22d3ee, #a78bfa)',
-            color: '#0f172a', fontWeight: 600, fontSize: '13px',
-            border: 'none', cursor: addMutation.isPending ? 'not-allowed' : 'pointer',
+            color: '#0f172a',
+            fontWeight: 600,
+            fontSize: '13px',
+            border: 'none',
+            cursor: addMutation.isPending ? 'not-allowed' : 'pointer',
             opacity: addMutation.isPending ? 0.7 : 1,
           }}
         >
@@ -122,7 +133,7 @@ export default function CommentSection({ postId }: Props) {
         </button>
       </form>
 
-      {/* ── Comment List ── */}
+      {/* ── Danh sách comment ── */}
       {isLoading ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {[1, 2].map((i) => (
@@ -137,8 +148,14 @@ export default function CommentSection({ postId }: Props) {
           {comments.map((c) => (
             <div
               key={c.id}
-              className="glass-card animate-slide-in"
-              style={{ padding: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}
+              className="glass-card"
+              style={{
+                padding: '16px',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                animation: 'fadeInUp 0.3s ease forwards',
+              }}
             >
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', gap: '10px', marginBottom: '6px', alignItems: 'center' }}>
@@ -158,10 +175,15 @@ export default function CommentSection({ postId }: Props) {
                 onClick={() => deleteMutation.mutate(c.id)}
                 disabled={deleteMutation.isPending}
                 style={{
-                  padding: '4px 10px', borderRadius: '6px',
-                  background: 'transparent', border: '1px solid rgba(248,113,113,0.2)',
-                  color: 'var(--accent-red)', fontSize: '11px', cursor: 'pointer',
-                  marginLeft: '12px', flexShrink: 0,
+                  padding: '4px 10px',
+                  borderRadius: '6px',
+                  background: 'transparent',
+                  border: '1px solid rgba(248,113,113,0.2)',
+                  color: 'var(--accent-red)',
+                  fontSize: '11px',
+                  cursor: 'pointer',
+                  marginLeft: '12px',
+                  flexShrink: 0,
                   opacity: deleteMutation.isPending ? 0.5 : 1,
                 }}
               >
@@ -171,7 +193,14 @@ export default function CommentSection({ postId }: Props) {
           ))}
         </div>
       ) : (
-        <div style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)', fontSize: '14px' }}>
+        <div
+          style={{
+            textAlign: 'center',
+            padding: '24px',
+            color: 'var(--text-muted)',
+            fontSize: '14px',
+          }}
+        >
           Chưa có bình luận nào. Hãy là người đầu tiên! 😊
         </div>
       )}

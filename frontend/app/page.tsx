@@ -3,34 +3,59 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Fullstack Blog — Trang chủ',
-  description: 'Blog fullstack được xây dựng với NextJS và Express, hỗ trợ đăng bài, bình luận và quản lý nội dung.',
+  description:
+    'Blog fullstack được xây dựng với NextJS và Express, hỗ trợ đăng bài, bình luận và quản lý nội dung.',
 };
+
+const techStack = [
+  { label: 'NextJS 15', color: '#f8fafc' },
+  { label: 'Express', color: '#4ade80' },
+  { label: 'TanStack Query', color: '#f472b6' },
+  { label: 'Axios', color: '#22d3ee' },
+  { label: 'react-hot-toast', color: '#fbbf24' },
+  { label: 'TypeScript', color: '#a78bfa' },
+];
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4"
-      style={{ background: 'var(--gradient-hero)' }}>
-      {/* Hero Glow */}
+    <main
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '40px 24px',
+        background: 'var(--gradient-hero)',
+        position: 'relative',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Glow background */}
       <div
-        className="absolute inset-0 overflow-hidden pointer-events-none"
         aria-hidden="true"
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: '20%',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            width: '600px',
-            height: '600px',
-            background:
-              'radial-gradient(circle, rgba(34,211,238,0.08) 0%, transparent 70%)',
-            borderRadius: '50%',
-          }}
-        />
-      </div>
+        style={{
+          position: 'absolute',
+          top: '20%',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '600px',
+          height: '600px',
+          background: 'radial-gradient(circle, rgba(34,211,238,0.07) 0%, transparent 70%)',
+          borderRadius: '50%',
+          pointerEvents: 'none',
+        }}
+      />
 
-      <div className="relative text-center max-w-3xl mx-auto animate-fade-in-up">
+      <div
+        style={{
+          position: 'relative',
+          textAlign: 'center',
+          maxWidth: '680px',
+          width: '100%',
+          animation: 'fadeInUp 0.6s ease forwards',
+        }}
+      >
         {/* Badge */}
         <span
           style={{
@@ -49,6 +74,7 @@ export default function HomePage() {
           Lab 3 — Fullstack Integration
         </span>
 
+        {/* Title */}
         <h1
           style={{
             fontSize: 'clamp(2.5rem, 6vw, 4rem)',
@@ -64,24 +90,25 @@ export default function HomePage() {
           Fullstack Blog
         </h1>
 
+        {/* Description */}
         <p
           style={{
-            fontSize: '1.125rem',
+            fontSize: '1.1rem',
             color: 'var(--text-secondary)',
-            marginBottom: '40px',
-            maxWidth: '560px',
+            maxWidth: '520px',
             margin: '0 auto 40px',
+            lineHeight: 1.7,
           }}
         >
           Kết nối{' '}
           <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>NextJS</span>{' '}
           với{' '}
-          <span style={{ color: 'var(--accent-purple)', fontWeight: 600 }}>Express</span>
-          . Đăng bài, bình luận, xoá bài — đầy đủ CRUD với React Query & Toast.
+          <span style={{ color: 'var(--accent-purple)', fontWeight: 600 }}>Express</span>.
+          Đăng bài, bình luận, xoá bài — đầy đủ CRUD với React Query &amp; Toast.
         </p>
 
         {/* CTA Buttons */}
-        <div className="flex gap-4 justify-center flex-wrap">
+        <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '48px' }}>
           <Link
             href="/posts"
             id="btn-view-posts"
@@ -96,18 +123,7 @@ export default function HomePage() {
               fontWeight: 700,
               fontSize: '15px',
               textDecoration: 'none',
-              transition: 'transform 0.2s, box-shadow 0.2s',
               boxShadow: '0 0 20px rgba(34,211,238,0.3)',
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-              (e.currentTarget as HTMLElement).style.boxShadow =
-                '0 8px 30px rgba(34,211,238,0.4)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.transform = 'translateY(0)';
-              (e.currentTarget as HTMLElement).style.boxShadow =
-                '0 0 20px rgba(34,211,238,0.3)';
             }}
           >
             📝 Xem bài viết
@@ -130,26 +146,15 @@ export default function HomePage() {
               fontWeight: 600,
               fontSize: '15px',
               textDecoration: 'none',
-              transition: 'border-color 0.2s, color 0.2s',
             }}
           >
             🔌 API Backend
           </a>
         </div>
 
-        {/* Tech Stack */}
-        <div
-          className="flex gap-3 justify-center flex-wrap mt-12"
-          style={{ flexWrap: 'wrap' }}
-        >
-          {[
-            { label: 'NextJS 15', color: '#f8fafc' },
-            { label: 'Express', color: '#4ade80' },
-            { label: 'TanStack Query', color: '#f472b6' },
-            { label: 'Axios', color: '#22d3ee' },
-            { label: 'react-hot-toast', color: '#fbbf24' },
-            { label: 'TypeScript', color: '#a78bfa' },
-          ].map((t) => (
+        {/* Tech Stack Pills */}
+        <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+          {techStack.map((t) => (
             <span
               key={t.label}
               style={{

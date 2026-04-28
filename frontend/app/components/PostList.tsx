@@ -16,6 +16,7 @@ export default function PostList() {
     queryFn: () => api.get('/api/posts').then((r) => r.data),
   });
 
+  // ─── Loading skeleton ──────────────────────────────────────
   if (isLoading) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -34,12 +35,14 @@ export default function PostList() {
     );
   }
 
+  // ─── Error state ───────────────────────────────────────────
   if (isError) {
     return (
       <div
         className="glass-card"
         style={{
-          padding: '32px', textAlign: 'center',
+          padding: '32px',
+          textAlign: 'center',
           border: '1px solid rgba(248,113,113,0.3)',
         }}
       >
@@ -55,9 +58,13 @@ export default function PostList() {
           onClick={() => refetch()}
           id="btn-retry"
           style={{
-            padding: '8px 20px', borderRadius: '8px',
-            background: 'var(--bg-primary)', border: '1px solid var(--border)',
-            color: 'var(--text-primary)', cursor: 'pointer', fontSize: '13px',
+            padding: '8px 20px',
+            borderRadius: '8px',
+            background: 'var(--bg-primary)',
+            border: '1px solid var(--border)',
+            color: 'var(--text-primary)',
+            cursor: 'pointer',
+            fontSize: '13px',
           }}
         >
           🔄 Thử lại
@@ -66,6 +73,7 @@ export default function PostList() {
     );
   }
 
+  // ─── Empty state ───────────────────────────────────────────
   if (!posts || posts.length === 0) {
     return (
       <div className="glass-card" style={{ padding: '40px', textAlign: 'center' }}>
@@ -77,9 +85,17 @@ export default function PostList() {
     );
   }
 
+  // ─── Post list ─────────────────────────────────────────────
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+    <div>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginBottom: '16px',
+        }}
+      >
         <h2 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
           📋 {posts.length} bài viết
         </h2>
@@ -87,19 +103,24 @@ export default function PostList() {
           onClick={() => refetch()}
           id="btn-refresh"
           style={{
-            padding: '6px 14px', borderRadius: '8px',
-            background: 'transparent', border: '1px solid var(--border)',
-            color: 'var(--text-muted)', fontSize: '12px', cursor: 'pointer',
-            transition: 'color 0.2s, border-color 0.2s',
+            padding: '6px 14px',
+            borderRadius: '8px',
+            background: 'transparent',
+            border: '1px solid var(--border)',
+            color: 'var(--text-muted)',
+            fontSize: '12px',
+            cursor: 'pointer',
           }}
         >
           🔄 Làm mới
         </button>
       </div>
 
-      {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
-      ))}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        {posts.map((post) => (
+          <PostCard key={post.id} post={post} />
+        ))}
+      </div>
     </div>
   );
 }
