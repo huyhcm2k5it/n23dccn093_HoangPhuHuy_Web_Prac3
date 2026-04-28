@@ -1,7 +1,7 @@
-@import "tailwindcss";
-
-/* ─── Google Fonts ─────────────────────────────── */
+/* ─── Google Fonts (phải đứng ĐẦU TIÊN) ─────────── */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
 
 /* ─── Design Tokens ────────────────────────────── */
 :root {
@@ -53,11 +53,6 @@ body {
   to   { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(34, 211, 238, 0.2); }
-  50%       { box-shadow: 0 0 40px rgba(34, 211, 238, 0.4); }
-}
-
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -99,5 +94,5 @@ body {
 /* ─── Button hover ─────────────────────────────── */
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(34,211,238,0.4) !important;
+  box-shadow: 0 8px 30px rgba(34, 211, 238, 0.4) !important;
 }
